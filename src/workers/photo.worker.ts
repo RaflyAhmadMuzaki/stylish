@@ -35,7 +35,7 @@ function ensureWasmInit(): Promise<void> {
       init_panic_hook();
     });
   }
-  return wasmReady;
+  return wasmReady ?? Promise.resolve();
 }
 
 function getEffectiveQuality(options: PhotoOptions): number {
@@ -125,7 +125,6 @@ self.onmessage = async (event: MessageEvent<PhotoWorkerRequest>) => {
     let outputBuffer: ArrayBuffer;
     let engineUsed: 'rust-wasm' | 'canvas-fallback' = 'rust-wasm';
 
-    // For lossy WebP (< 100 quality), compare/use OffscreenCanvas lossy WebP if smaller
     if (options.format === 'webp' && quality < 100) {
       try {
         const rustBytes = result.data;
