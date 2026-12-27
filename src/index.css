@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --font-brand: "Syne", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --color-canvas: #D9D9D9;
+  --color-surface: #E8E8E8;
+  --color-navy: #132440;
+  --color-crimson: #BF092F;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-mono);
+    background-color: #D9D9D9;
+    color: #132440;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: #D9D9D9;
+    background-image:
+      linear-gradient(to right, rgba(19, 36, 64, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(19, 36, 64, 0.05) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  h1, h2, h3, h4, button {
+    font-family: var(--font-heading);
+  }
+}
+
+.font-brand {
+  font-family: var(--font-brand);
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom range slider for touch-friendly precision */
+input[type="range"].stylish-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 9999px;
+  background: rgba(19, 36, 64, 0.16);
+  outline: none;
+}
+
+input[type="range"].stylish-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #BF092F;
+  border: 2px solid #132440;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(19, 36, 64, 0.25);
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].stylish-range::-webkit-slider-thumb:active {
+  transform: scale(1.08);
+}
+
+input[type="range"].stylish-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #BF092F;
+  border: 2px solid #132440;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(19, 36, 64, 0.25);
+}

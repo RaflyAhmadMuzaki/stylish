@@ -1,0 +1,20 @@
+[package]
+name = "wasm-compressor"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+wasm-bindgen = "0.2"
+js-sys = "0.3"
+console_error_panic_hook = "0.1"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "bmp", "tiff", "ico", "gif"] }
+ravif = { version = "0.11", default-features = false }
+rgb = "0.8"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
